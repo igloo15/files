@@ -1,0 +1,208 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "shell_integration": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "template": "{{ if .SSHSession }}{{ .UserName }}@{{ .HostName }}{{ else }}{{ .UserName }}{{ end }} ",
+          "type": "session",
+          "style": "diamond",
+          "foreground": "p:text-light",
+          "background": "p:username-bg",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b0"
+        },
+        {
+          "properties": {
+            "windows": "\uf17a"
+          },
+          "template": "{{ if .WSL }} WSL {{ end }}{{.Icon}} ",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:text-dark",
+          "background": "p:path-bg",
+          "type": "os",
+          "style": "powerline"
+        },
+        {
+          // "properties": {
+          //   "style": "fish",
+          //   "dir_length": 3,
+          //   "full_length_dirs": 2
+          //   // "hide_root_location": true,
+          //   // "max_depth": 3,
+          //   // "max_width": 2
+          // },
+          //"template": "{{- $parts := splitList \"/\" (trimAll \"/\" .Location) -}}{{- $n := len $parts -}}{{- $start := sub $n 4 -}}{{- if lt $start 0 }}{{ $start = 0 }}{{ end -}}{{- if and (gt $n 1) (eq (index $parts 0) \"mnt\") (regexMatch \"^[a-zA-Z]$\" (index $parts 1)) -}}{{- $parts = slice $parts 2 $n -}}{{- else if regexMatch \"^[a-zA-Z]:$\" (index $parts 0) -}}{{- $parts = slice $parts 1 $n -}}{{- end -}}{{- $n = len $parts -}}{{- $start = sub $n 4 -}}{{- if lt $start 0 }}{{ $start = 0 }}{{ end -}}{{- if gt $start 0 }}../{{ end -}}{{- range $i, $part := (slice $parts $start $n) -}}{{- if $i }}/{{ end -}}{{- if lt (add $start $i) (sub $n 2) }}{{ trunc 3 $part }}{{ else }}{{ $part }}{{ end -}}{{- end -}}",
+          "template": "{{- $parts := splitList \"/\" .Location -}}{{- $drive := regexMatch \"^[A-Za-z]:$\" (index $parts 0) -}}{{- if $drive -}}{{- $parts = slice $parts 1 (len $parts) -}}{{- end -}}{{- $n := len $parts -}}{{- $start := sub $n 4 -}}{{- if lt $start 0 }}{{ $start = 0 }}{{ end -}}{{- if or $drive (gt $start 0) }}../{{ end -}}{{- range $i, $part := (slice $parts $start $n) -}}{{- if $i }}/{{ end -}}{{- if lt (add $start $i) (sub $n 2) }}{{ trunc 3 $part }}{{ else }}{{ $part }}{{ end -}}{{- end -}}  ",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "p:text-dark",
+          "background": "p:path-bg",
+          "type": "path",
+          "style": "powerline"
+        },
+        // {
+        //   "type": "git",
+        //   "style": "powerline",
+        //   "foreground": "#ffffff",
+        //   "background": "#4E44FF",
+        //   "template": " \u279c ({{ .UpstreamIcon }}{{ .HEAD }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }}) ",
+        //   "powerline_symbol": "\ue0b0",
+        //   "options": {
+        //     "branch_icon": ""
+        //   }
+        // },
+        {
+          "properties": {
+            "azure_devops_icon": "\uebd8 ",
+            "bitbucket_icon": "\uf171 ",
+            "branch_gone_icon": "\uebcc ",
+            "branch_icon": "\ue0a0 ",
+            "branch_identical_icon": "\uf4c4 ",
+            "commit_icon": "\uf417 ",
+            "fetch_stash_count": true,
+            "fetch_status": true,
+            "fetch_upstream_icon": true,
+            "fetch_worktree_count": true,
+            "git_icon": "\uf1d3 ",
+            "github_icon": "\uf408 ",
+            "gitlab_icon": "\uf296 ",
+            "tag_icon": "\uf412 "
+          },
+          "template": " {{ if( .UpstreamIcon ) }}{{ url .UpstreamIcon .UpstreamURL }} {{ end }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} <#ed1941>\uf044 {{.Working.String}}</>{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} <#225a1f>\uf046 {{.Staging.String}}</>{{ end }}{{ if gt .StashCount 0 }}  \ueb4b {{.StashCount}}{{ end }}{{ if gt .WorktreeCount 0 }}{{if .IsWorkTree}}<#1d953f>{{ end }}  \uf1bb {{if .IsWorkTree}}</>{{ end }}{{.WorktreeCount}}{{ end }} ",
+          "foreground": "#100e23",
+          "powerline_symbol": "\ue0b0",
+          "background": "#fffffb",
+          "type": "git",
+          "style": "powerline",
+          "background_templates": [
+            "{{ if or (.Working.Changed) (.Staging.Changed) }}#ffeb95{{ end }}",
+            "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#fcaf17{{ end }}",
+            "{{ if gt .Ahead 0 }}#95ffa4{{ end }}",
+            "{{ if gt .Behind 0 }}#f7acbc{{ end }}",
+            "{{ if .UpstreamGone }}#d1c7b7{{ end }}"
+          ]
+        },
+        {
+          "type": "gitversion",
+          "style": "diamond",
+          "powerline_symbol": "\ue0b0",
+          "template": " \uf412 {{ .Major }}.{{ .Minor }}.{{ .Patch }} ",
+          "cache": {
+            "duration": "2s",
+            "strategy": "session"
+          },
+          "foreground": "#ffffff",
+          "background": "#16C60C"
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#ffffff",
+          "background": "#3572A5",
+          "template": "{{ if .Env.POSH_PYTHON_VERSION }}  {{ .Env.POSH_PYTHON_VERSION }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#ffffff",
+          "background": "#00ADD8",
+          "template": "{{ if .Env.POSH_GO_VERSION }}  {{ .Env.POSH_GO_VERSION }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#ffffff",
+          "background": "#3178C6",
+          "template": "{{ if .Env.POSH_TYPESCRIPT_VERSION }}  {{ .Env.POSH_TYPESCRIPT_VERSION }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#ffffff",
+          "background": "#DEA584",
+          "template": "{{ if .Env.POSH_RUST_VERSION }}  {{ .Env.POSH_RUST_VERSION }} {{ end }}"
+        },
+        {
+          "type": "text",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#ffffff",
+          "background": "#512BD4",
+          //
+          "template": "{{ if .Env.POSH_DOTNET_VERSION }} .NET {{ .Env.POSH_DOTNET_VERSION }} {{ end }}"
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "foreground": "#ffffff",
+          "background": "#8f8f8f",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "trailing_diamond": "\ue0b0",
+          "options": {
+            "time_format": "15:04:05"
+          }
+        },
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "foreground": "p:text-light",
+          "background": "p:exectime-bg",
+          "leading_diamond": "\ue0b2",
+          "trailing_diamond": "\ue0b4",
+          "template": " \uf252 {{ .FormattedMs }} ",
+          "options": {
+            "threshold": 500,
+            "always_enabled": true,
+            "style": "austin"
+          }
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "p:prompt-ok",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}p:prompt-error{{ end }}"
+          ],
+          "template": "\u276f ",
+          "options": {
+            "always_enabled": true
+          }
+        }
+      ]
+    }
+  ],
+  "palette": {
+    "text-light": "#ffffff",
+    "text-dark": "#111111",
+    "session-bg": "#c386f1",
+    "path-bg": "#61AFEF",
+    "git-bg": "#4eca6a",
+    "git-modified-bg": "#f4d03f",
+    "git-diverged-bg": "#f26d50",
+    "git-ahead-bg": "#89d1dc",
+    "node-bg": "#6CA35E",
+    "python-bg": "#FFDE57",
+    "go-bg": "#00ADD8",
+    "rust-bg": "#99908a",
+    "exectime-bg": "#d62976",
+    "prompt-ok": "#e0f8ff",
+    "prompt-error": "#ef5350",
+    "username-bg": "#546E7A"
+  }
+}
