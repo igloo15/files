@@ -12,20 +12,41 @@
           "style": "diamond",
           "foreground": "#ffffff",
           "background": "#B4009E",
-          "template": "{{ .UserName }} ",
+          "template": " ",
           "leading_diamond": "\ue0b6"
         },
         {
-          "type": "path",
-          "style": "powerline",
-          "foreground": "#000000",
-          "background": "#FFFF00",
-          "template": " {{ .Path }} ",
-          "powerline_symbol": "\ue0b0",
-          "options": {
-            "style": "folder"
-          }
-        },
+            "template": "  {{ if .SSHSession }}\ueba9  {{ end }}{{ .UserName }}@{{ .HostName }} ",
+            "foreground": "#ffffff",
+            "powerline_symbol": "\ue0b0",
+            "background": "#B4009E",
+            "type": "session",
+            "style": "powerline"
+          },
+          {
+            "properties": {
+              "windows": "\uf17a"
+            },
+            "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}} ",
+            "foreground": "#fffef9",
+            "powerline_symbol": "\ue0b0",
+            "background": "#C678DD",
+            "type": "os",
+            "style": "powerline"
+          },
+          {
+            "properties": {
+              "style": "agnoster_short",
+              "hide_root_location": true,
+              "max_depth": 3
+            },
+            "template": "{{ path .Path .Location }} ",
+            "foreground": "#fffef9",
+            "powerline_symbol": "\ue0b0",
+            "background": "#C678DD",
+            "type": "path",
+            "style": "powerline"
+          },
         {
           "type": "git",
           "style": "powerline",
