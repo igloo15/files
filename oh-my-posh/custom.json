@@ -1,0 +1,66 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 4,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "session",
+          "style": "diamond",
+          "foreground": "#ffffff",
+          "background": "#B4009E",
+          "template": "{{ .UserName }} ",
+          "leading_diamond": "\ue0b6"
+        },
+        {
+          "type": "path",
+          "style": "powerline",
+          "foreground": "#000000",
+          "background": "#FFFF00",
+          "template": " {{ .Path }} ",
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "style": "folder"
+          }
+        },
+        {
+          "type": "git",
+          "style": "powerline",
+          "foreground": "#ffffff",
+          "background": "#4E44FF",
+          "template": " \u279c ({{ .UpstreamIcon }}{{ .HEAD }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }}) ",
+          "powerline_symbol": "\ue0b0",
+          "options": {
+            "branch_icon": ""
+          }
+        },
+        {
+          "type": "gitversion",
+          "style": "diamond",
+          "powerline_symbol": "\ue0b0",
+          "template": " \uf412 {{ .Major }}.{{ .Minor }}.{{ .Patch }} ",
+          "cache": {
+            "duration": "2s",
+            "strategy": "session"
+          },
+          "foreground": "#ffffff",
+          "background": "#16C60C"
+        },
+        {
+          "type": "time",
+          "style": "diamond",
+          "foreground": "#ffffff",
+          "background": "#8f8f8f",
+          "template": " {{ .CurrentDate | date .Format }} ",
+          "trailing_diamond": "\ue0b0",
+          "options": {
+            "time_format": "15:04"
+          }
+        }
+      ]
+    }
+  ]
+}
