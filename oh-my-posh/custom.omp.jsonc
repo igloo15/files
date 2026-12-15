@@ -21,7 +21,7 @@
           "properties": {
             "windows": "\uf17a"
           },
-          "template": "{{ if .WSL }} WSL {{ end }}{{.Icon}}",
+          "template": " {{ if .WSL }}WSL {{ end }}{{.Icon}}",
           "powerline_symbol": "\ue0b0",
           "foreground": "p:text-dark",
           "background": "p:path-bg",
