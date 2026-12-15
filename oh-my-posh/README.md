@@ -103,46 +103,34 @@ For WSL or a remote Linux shell, configure the font in the host terminal that
 displays the shell. Installing a font inside WSL does not install it in the
 Windows host.
 
-## Download the custom theme
+## Use the custom theme
 
-The theme is maintained at:
+The custom theme is maintained at this raw GitHub URL:
 
 ```text
 https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc
 ```
 
-### Linux
-
-```bash
-mkdir -p ~/.config/ohmyposh
-curl -fsSL \
-  'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc' \
-  -o ~/.config/ohmyposh/custom.omp.jsonc
-```
-
-### Windows PowerShell
-
-```powershell
-$themeDirectory = Join-Path $HOME '.config\ohmyposh'
-New-Item -ItemType Directory -Path $themeDirectory -Force | Out-Null
-
-Invoke-WebRequest `
-  -Uri 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc' `
-  -OutFile (Join-Path $themeDirectory 'custom.omp.jsonc')
-```
-
-Use the local downloaded copy in your shell initialization. This avoids
-fetching the theme from GitHub every time a terminal starts.
-
-To update the local theme later, repeat the download command for your platform.
-The theme uses `.jsonc` because it contains comments; keep the `.jsonc`
-extension when saving it.
+The shell initialization examples below reference this URL directly, so no
+local theme download is required. The theme is fetched when Oh My Posh starts;
+using a local copy is an optional alternative if offline startup or pinned
+versions are important.
 
 ## Linux
 
 ### 1. Install the Bash script
 
-Save the Bash script as:
+Download the Bash script directly from GitHub:
+
+```bash
+mkdir -p ~/.config/ohmyposh
+curl -fsSL \
+  'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/detect-languages.sh' \
+  -o ~/.config/ohmyposh/detect-languages.sh
+chmod 700 ~/.config/ohmyposh/detect-languages.sh
+```
+
+This saves the script as:
 
 ```text
 ~/.config/ohmyposh/detect-languages.sh
@@ -168,7 +156,7 @@ chmod 700 ~/.config/ohmyposh/detect-languages.sh
 Add this to `~/.bashrc`:
 
 ```bash
-eval "$(oh-my-posh init bash --config \"$HOME/.config/ohmyposh/custom.omp.jsonc\")"
+eval "$(oh-my-posh init bash --config 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc')"
 
 set_poshcontext() {
     . "$HOME/.config/ohmyposh/detect-languages.sh"
@@ -196,7 +184,7 @@ The script only uses Bash-compatible syntax that is also supported by Zsh.
 Add this to `~/.zshrc`:
 
 ```zsh
-eval "$(oh-my-posh init zsh --config \"$HOME/.config/ohmyposh/custom.omp.jsonc\")"
+eval "$(oh-my-posh init zsh --config 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc')"
 
 set_poshcontext() {
     . "$HOME/.config/ohmyposh/detect-languages.zsh"
@@ -278,7 +266,18 @@ required commands are available on `PATH`.
 
 ### 1. Install the PowerShell script
 
-Save the PowerShell script as:
+Download the PowerShell script directly from GitHub:
+
+```powershell
+$scriptDirectory = Join-Path $HOME '.config\ohmyposh'
+New-Item -ItemType Directory -Path $scriptDirectory -Force | Out-Null
+
+Invoke-WebRequest `
+  -Uri 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/detect-languages.ps1' `
+  -OutFile (Join-Path $scriptDirectory 'detect-languages.ps1')
+```
+
+This saves the script as:
 
 ```text
 $HOME\.config\ohmyposh\detect-languages.ps1
@@ -301,7 +300,7 @@ New-Item -ItemType Directory -Path "$HOME\.config\ohmyposh" -Force
 Add this to your PowerShell profile, `$PROFILE`:
 
 ```powershell
-oh-my-posh init pwsh --config "$HOME\.config\ohmyposh\custom.omp.jsonc" |
+oh-my-posh init pwsh --config 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc' |
     Invoke-Expression
 
 function Set-PoshContext {
@@ -406,7 +405,7 @@ if ($files -match '\.(cs|fs|vb)$|\.(csproj|fsproj|vbproj)$|\.slnx?$') {
 
 ## How the custom theme uses the detected versions
 
-The downloaded custom theme already contains these segments:
+The custom theme at the raw URL already contains these segments:
 
 - Python: `POSH_PYTHON_VERSION`
 - Go: `POSH_GO_VERSION`
@@ -463,13 +462,13 @@ $env:POSH_DOTNET_VERSION
 Preview the configured theme directly:
 
 ```bash
-oh-my-posh print primary --config "$HOME/.config/ohmyposh/custom.omp.jsonc"
+oh-my-posh print primary --config 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc'
 ```
 
 On PowerShell:
 
 ```powershell
-oh-my-posh print primary --config "$HOME\.config\ohmyposh\custom.omp.jsonc"
+oh-my-posh print primary --config 'https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc'
 ```
 
 Change to a directory outside a Git repository and confirm the values are
