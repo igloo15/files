@@ -1,10 +1,11 @@
-# Oh My Posh Setup
+# Oh My Posh Setup: FiraCode Nerd Font, Custom Theme, and Language Detection
 
 This guide sets up [Oh My Posh](https://ohmyposh.dev/) with:
 
 - the **FiraCode Nerd Font**
 - the custom theme at [`custom.omp.jsonc`](https://raw.githubusercontent.com/igloo15/files/refs/heads/main/oh-my-posh/custom.omp.jsonc)
-- optional language-version detection for Python, Go, TypeScript, Rust, and .NET.
+- optional language-version detection for Python, Go, TypeScript, Rust, and
+  .NET.
 
 The custom theme already contains text segments for the language environment
 variables populated by the scripts below. The theme also uses Nerd Font glyphs,
@@ -45,47 +46,6 @@ directory is not retained.
 The scripts do not require every language tool to be installed. Missing tools
 are simply skipped.
 
-## Install FiraCode Nerd Font
-
-### Linux
-
-Install `FiraCode Nerd Font` using your distribution's package manager when the
-Nerd Font variant is available. The regular `fonts-firacode` package does not
-include the Nerd Font icon glyphs, but can be used as a fallback:
-
-```bash
-sudo apt update
-sudo apt install fonts-firacode
-```
-
-For the Nerd Font variant, or if your distribution does not provide it,
-download the latest FiraCode release from the [Nerd Fonts releases page](https://github.com/ryanoasis/nerd-fonts/releases),
-extract the `FiraCode` fonts, and install them for your user:
-
-```bash
-mkdir -p ~/.local/share/fonts
-unzip FiraCode.zip -d ~/.local/share/fonts/FiraCode
-fc-cache -fv
-```
-
-Configure your terminal emulator to use **FiraCode Nerd Font** (or
-**FiraCode Nerd Font Mono**).
-
-### Windows
-
-Install with `winget`:
-
-```powershell
-winget install --id DEVCOM.FiraCodeNerdFont
-```
-
-Alternatively, download FiraCode Nerd Font from the
-[Nerd Fonts releases page](https://github.com/ryanoasis/nerd-fonts/releases),
-install the `.ttf` files, and configure Windows Terminal or your terminal
-emulator to use **FiraCode Nerd Font**.
-
-Restart the terminal after changing its font.
-
 ## Install Oh My Posh
 
 Follow the official [Oh My Posh installation guide](https://ohmyposh.dev/docs/installation/linux)
@@ -106,6 +66,42 @@ On Windows:
 ```powershell
 git --version
 ```
+
+## Install FiraCode Nerd Font
+
+Oh My Posh can install Nerd Fonts for the current user on both Linux and
+Windows. This is simpler than downloading and registering font files manually:
+
+```text
+oh-my-posh font install FiraCode
+```
+
+If the name changes or is not recognized, search the available font names:
+
+### Linux
+
+```bash
+oh-my-posh font list | grep -i fira
+```
+
+### Windows PowerShell
+
+```powershell
+oh-my-posh font list | Select-String -Pattern 'fira'
+```
+
+Then pass the exact name returned by the list command to `font install`.
+Installing as a regular user installs the font in the user font directory;
+running as root or Administrator installs it system-wide.
+
+After installation, configure your terminal emulator to use the installed
+family, normally **FiraCode Nerd Font** or **FiraCode Nerd Font Mono**. Font
+installation alone does not change the terminal's selected font. Restart the
+terminal if the new family is not immediately available.
+
+For WSL or a remote Linux shell, configure the font in the host terminal that
+displays the shell. Installing a font inside WSL does not install it in the
+Windows host.
 
 ## Download the custom theme
 
